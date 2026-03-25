@@ -1,0 +1,23 @@
+server:
+  http:
+    addr: ${HTTP_ADDR:0.0.0.0:8001}
+    timeout: 1s
+  grpc:
+    addr: ${GRPC_ADDR:0.0.0.0:9001}
+    timeout: 1s
+data:
+  database:
+    driver: postgres
+    source: "${DATABASE_SOURCE:postgresql://root@127.0.0.1:26257/defaultdb?sslmode=disable}"
+  # redis:
+  #   addr: 127.0.0.1:6379
+  #   read_timeout: 0.2s
+  #   write_timeout: 0.2s
+  mq:
+    nsqd_addr: "${NSQD_ADDR:127.0.0.1:4150}"
+    lookupd_addr: "${LOOKUPD_ADDR:127.0.0.1:4161}"
+    topics:
+      transaction_type_events:
+        topic: "transaction_type_topic"
+        channel: "transaction_type_worker"
+

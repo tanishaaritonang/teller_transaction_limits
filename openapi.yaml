@@ -1,0 +1,239 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
+openapi: 3.0.3
+info:
+    title: TellerTransactionLimitService API
+    description: TellerTransactionLimitService provides CRUD operations for teller transaction limits
+    version: 0.0.1
+paths:
+    /api/v1/teller-transaction-limits:
+        get:
+            tags:
+                - TellerTransactionLimitService
+            description: |-
+                ListTellerTransactionLimits lists all teller transaction limits
+                 GET /api/v1/teller-transaction-limits
+            operationId: TellerTransactionLimitService_ListTellerTransactionLimits
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/teller_transaction_limits.api.v1.ListTellerTransactionLimitsResponse'
+        post:
+            tags:
+                - TellerTransactionLimitService
+            description: |-
+                CreateTellerTransactionLimit creates a new teller transaction limit
+                 POST /api/v1/teller-transaction-limits
+            operationId: TellerTransactionLimitService_CreateTellerTransactionLimit
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/teller_transaction_limits.api.v1.CreateTellerTransactionLimitRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/teller_transaction_limits.api.v1.CreateTellerTransactionLimitResponse'
+    /api/v1/teller-transaction-limits/active:
+        get:
+            tags:
+                - TellerTransactionLimitService
+            description: |-
+                GetActiveLimit retrieves the currently active limit for a teller and transaction type
+                 GET /api/v1/teller-transaction-limits/active?teller_id={teller_id}&transaction_type_id={transaction_type_id}
+            operationId: TellerTransactionLimitService_GetActiveLimit
+            parameters:
+                - name: tellerId
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: transactionTypeId
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/teller_transaction_limits.api.v1.GetActiveLimitResponse'
+    /api/v1/teller-transaction-limits/{id}:
+        get:
+            tags:
+                - TellerTransactionLimitService
+            description: |-
+                GetTellerTransactionLimitByID retrieves a teller transaction limit by its ID
+                 GET /api/v1/teller-transaction-limits/{id}
+            operationId: TellerTransactionLimitService_GetTellerTransactionLimitByID
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/teller_transaction_limits.api.v1.GetTellerTransactionLimitByIDResponse'
+        put:
+            tags:
+                - TellerTransactionLimitService
+            description: |-
+                UpdateTellerTransactionLimit updates an existing teller transaction limit
+                 PUT /api/v1/teller-transaction-limits/{id}
+            operationId: TellerTransactionLimitService_UpdateTellerTransactionLimit
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: integer
+                    format: int32
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/teller_transaction_limits.api.v1.UpdateTellerTransactionLimitRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/teller_transaction_limits.api.v1.UpdateTellerTransactionLimitResponse'
+        delete:
+            tags:
+                - TellerTransactionLimitService
+            description: |-
+                DeleteTellerTransactionLimit deletes an existing teller transaction limit
+                 DELETE /api/v1/teller-transaction-limits/{id}
+            operationId: TellerTransactionLimitService_DeleteTellerTransactionLimit
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+components:
+    schemas:
+        teller_transaction_limits.api.v1.CreateTellerTransactionLimitRequest:
+            type: object
+            properties:
+                tellerId:
+                    type: integer
+                    format: int32
+                transactionTypeId:
+                    type: integer
+                    format: int32
+                singleTxnLimit:
+                    type: string
+                dailyLimit:
+                    type: string
+                effectiveFrom:
+                    type: string
+                    format: date-time
+                effectiveTo:
+                    type: string
+                    format: date-time
+                setBy:
+                    type: integer
+                    format: int32
+            description: CreateTellerTransactionLimitRequest is the request message for creating a limit
+        teller_transaction_limits.api.v1.CreateTellerTransactionLimitResponse:
+            type: object
+            properties:
+                limit:
+                    $ref: '#/components/schemas/teller_transaction_limits.api.v1.TellerTransactionLimit'
+            description: CreateTellerTransactionLimitResponse is the response message for creating a limit
+        teller_transaction_limits.api.v1.GetActiveLimitResponse:
+            type: object
+            properties:
+                limit:
+                    $ref: '#/components/schemas/teller_transaction_limits.api.v1.TellerTransactionLimit'
+            description: GetActiveLimitResponse is the response message for getting an active limit
+        teller_transaction_limits.api.v1.GetTellerTransactionLimitByIDResponse:
+            type: object
+            properties:
+                limit:
+                    $ref: '#/components/schemas/teller_transaction_limits.api.v1.TellerTransactionLimit'
+            description: GetTellerTransactionLimitByIDResponse is the response message for getting a limit by ID
+        teller_transaction_limits.api.v1.ListTellerTransactionLimitsResponse:
+            type: object
+            properties:
+                limits:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/teller_transaction_limits.api.v1.TellerTransactionLimit'
+            description: ListTellerTransactionLimitsResponse is the response message for listing limits
+        teller_transaction_limits.api.v1.TellerTransactionLimit:
+            type: object
+            properties:
+                id:
+                    type: integer
+                    format: int32
+                tellerId:
+                    type: integer
+                    format: int32
+                transactionTypeId:
+                    type: integer
+                    format: int32
+                singleTxnLimit:
+                    type: string
+                dailyLimit:
+                    type: string
+                effectiveFrom:
+                    type: string
+                    format: date-time
+                effectiveTo:
+                    type: string
+                    format: date-time
+                setBy:
+                    type: integer
+                    format: int32
+                createdAt:
+                    type: string
+                    format: date-time
+            description: TellerTransactionLimit represents a teller's transaction limit configuration
+        teller_transaction_limits.api.v1.UpdateTellerTransactionLimitRequest:
+            type: object
+            properties:
+                id:
+                    type: integer
+                    format: int32
+                singleTxnLimit:
+                    type: string
+                dailyLimit:
+                    type: string
+                effectiveTo:
+                    type: string
+                    format: date-time
+            description: UpdateTellerTransactionLimitRequest is the request message for updating a limit
+        teller_transaction_limits.api.v1.UpdateTellerTransactionLimitResponse:
+            type: object
+            properties:
+                limit:
+                    $ref: '#/components/schemas/teller_transaction_limits.api.v1.TellerTransactionLimit'
+            description: UpdateTellerTransactionLimitResponse is the response message for updating a limit
+tags:
+    - name: TellerTransactionLimitService

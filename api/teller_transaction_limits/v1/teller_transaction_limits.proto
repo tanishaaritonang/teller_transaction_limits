@@ -1,0 +1,135 @@
+syntax = "proto3";
+
+package teller_transaction_limits.api.v1;
+
+option go_package = "teller_transaction_limits/api/teller_transaction_limits/v1;v1";
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+import "google/api/annotations.proto";
+
+// TellerTransactionLimit represents a teller's transaction limit configuration
+message TellerTransactionLimit {
+  int32 id = 1;
+  int32 teller_id = 2;
+  int32 transaction_type_id = 3;
+  string single_txn_limit = 4;
+  string daily_limit = 5;
+  google.protobuf.Timestamp effective_from = 6;
+  google.protobuf.Timestamp effective_to = 7;
+  int32 set_by = 8;
+  google.protobuf.Timestamp created_at = 9;
+}
+
+// CreateTellerTransactionLimitRequest is the request message for creating a limit
+message CreateTellerTransactionLimitRequest {
+  int32 teller_id = 1;
+  int32 transaction_type_id = 2;
+  string single_txn_limit = 3;
+  string daily_limit = 4;
+  google.protobuf.Timestamp effective_from = 5;
+  google.protobuf.Timestamp effective_to = 6;
+  int32 set_by = 7;
+}
+
+// CreateTellerTransactionLimitResponse is the response message for creating a limit
+message CreateTellerTransactionLimitResponse {
+  TellerTransactionLimit limit = 1;
+}
+
+// DeleteTellerTransactionLimitRequest is the request message for deleting a limit
+message DeleteTellerTransactionLimitRequest {
+  int32 id = 1;
+}
+
+// GetActiveLimitRequest is the request message for getting an active limit
+message GetActiveLimitRequest {
+  int32 teller_id = 1;
+  int32 transaction_type_id = 2;
+}
+
+// GetActiveLimitResponse is the response message for getting an active limit
+message GetActiveLimitResponse {
+  TellerTransactionLimit limit = 1;
+}
+
+// GetTellerTransactionLimitByIDRequest is the request message for getting a limit by ID
+message GetTellerTransactionLimitByIDRequest {
+  int32 id = 1;
+}
+
+// GetTellerTransactionLimitByIDResponse is the response message for getting a limit by ID
+message GetTellerTransactionLimitByIDResponse {
+  TellerTransactionLimit limit = 1;
+}
+
+// ListTellerTransactionLimitsResponse is the response message for listing limits
+message ListTellerTransactionLimitsResponse {
+  repeated TellerTransactionLimit limits = 1;
+}
+
+// UpdateTellerTransactionLimitRequest is the request message for updating a limit
+message UpdateTellerTransactionLimitRequest {
+  int32 id = 1;
+  string single_txn_limit = 2;
+  string daily_limit = 3;
+  google.protobuf.Timestamp effective_to = 4;
+}
+
+// UpdateTellerTransactionLimitResponse is the response message for updating a limit
+message UpdateTellerTransactionLimitResponse {
+  TellerTransactionLimit limit = 1;
+}
+
+// TellerTransactionLimitService provides CRUD operations for teller transaction limits
+service TellerTransactionLimitService {
+  // CreateTellerTransactionLimit creates a new teller transaction limit
+  // POST /api/v1/teller-transaction-limits
+  rpc CreateTellerTransactionLimit(CreateTellerTransactionLimitRequest) returns (CreateTellerTransactionLimitResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/teller-transaction-limits"
+      body: "*"
+    };
+  }
+  
+  // DeleteTellerTransactionLimit deletes an existing teller transaction limit
+  // DELETE /api/v1/teller-transaction-limits/{id}
+  rpc DeleteTellerTransactionLimit(DeleteTellerTransactionLimitRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/api/v1/teller-transaction-limits/{id}"
+    };
+  }
+  
+  // GetActiveLimit retrieves the currently active limit for a teller and transaction type
+  // GET /api/v1/teller-transaction-limits/active?teller_id={teller_id}&transaction_type_id={transaction_type_id}
+  rpc GetActiveLimit(GetActiveLimitRequest) returns (GetActiveLimitResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/teller-transaction-limits/active"
+    };
+  }
+  
+  // GetTellerTransactionLimitByID retrieves a teller transaction limit by its ID
+  // GET /api/v1/teller-transaction-limits/{id}
+  rpc GetTellerTransactionLimitByID(GetTellerTransactionLimitByIDRequest) returns (GetTellerTransactionLimitByIDResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/teller-transaction-limits/{id}"
+    };
+  }
+  
+  // ListTellerTransactionLimits lists all teller transaction limits
+  // GET /api/v1/teller-transaction-limits
+  rpc ListTellerTransactionLimits(google.protobuf.Empty) returns (ListTellerTransactionLimitsResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/teller-transaction-limits"
+    };
+  }
+  
+  // UpdateTellerTransactionLimit updates an existing teller transaction limit
+  // PUT /api/v1/teller-transaction-limits/{id}
+  rpc UpdateTellerTransactionLimit(UpdateTellerTransactionLimitRequest) returns (UpdateTellerTransactionLimitResponse) {
+    option (google.api.http) = {
+      put: "/api/v1/teller-transaction-limits/{id}"
+      body: "*"
+    };
+  }
+}
